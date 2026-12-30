@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شحنة — ملحقات الموبايل</title>
+<meta name="claude:search" content="Arabic right-to-left demo online store for phone accessories with prices in Iraqi dinar. Filter by category or search, add to a cart, and watch a battery bar fill toward free delivery. Violet and yellow identity with a lightning logo and a 3D phone.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#f4f2ff;--card:#fff;--ink:#22145c;--dim:#635a8c;--v:#5b32e6;--y:#ffd21f;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171034;--card:#241a4d;--ink:#f1eeff;--dim:#b3aada;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171034;--card:#241a4d;--ink:#f1eeff;--dim:#b3aada;color-scheme:dark}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Alexandria,Tahoma,sans-serif;line-height:1.7}
+main,nav,.hero{max-width:1050px;margin:auto;padding:16px 20px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:1.6rem}
+button,input{font:inherit;border-radius:14px;border:2px solid transparent;padding:8px 16px}
+button{background:var(--v);color:#fff;font-weight:700;cursor:pointer}
+input{background:var(--card);color:var(--ink);width:100%;border-color:#8a7bd055}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.hero>div{flex:1 1 300px}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);font-weight:900;line-height:1.35}
+p{color:var(--dim)}
+.scene{perspective:900px;height:360px;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
+.phone{width:165px;height:320px;position:relative;transform-style:preserve-3d;transform:rotateY(-28deg) rotateX(8deg)}
+.phone i{position:absolute;inset:0;border-radius:30px;background:#3a1fa8;transform:translateZ(calc(var(--z)*1px))}
+.phone i:last-of-type{background:linear-gradient(160deg,#6d45f5,#2a137f);display:grid;place-items:center;font-style:normal;font-size:5rem;color:var(--y)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cats button{background:var(--card);color:var(--ink)}
+.cats button[aria-pressed=true]{background:var(--y);color:#22145c}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+article{background:var(--card);border-radius:22px;padding:16px;transition:transform .15s}
+.pic{font-size:4.5rem;text-align:center;background:#8a6cff22;border-radius:16px;padding:12px}
+.pic img{display:block;width:100%;height:130px;object-fit:contain}
+h3{margin-top:10px;font-size:1.05rem}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700}
+dialog{width:min(440px,94vw);border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:20px;margin:auto}
+dialog::backdrop{background:#0c0726aa}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}
+.row button{padding:2px 12px}
+.batt{height:18px;border:2px solid var(--ink);border-radius:6px;padding:2px}
+.batt b{display:block;height:100%;background:var(--y);border-radius:2px;transition:width .4s}
+form{display:grid;gap:8px;margin-top:12px}
+</style>
+</head>
+<body>
+<nav>
+<span class="logo"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#5b32e6"/><path d="M25 5 11 25h10l-3 14 15-21H23z" fill="#ffd21f"/></svg>شحنة</span>
+<button id="open">السلة (<span id="count">0</span>)</button>
+</nav>
+<header class="hero">
+<div><h1>موبايلك ما يطفي ويانا</h1><p>شواحن وسماعات وكيبلات وكل ما يحتاجه تلفونك. التوصيل مجاني للطلبات من 50,000 د.ع.</p></div>
+<div class="scene" id="scene"><div class="phone" id="phone"><i style="--z:-12"></i><i style="--z:-6"></i><i style="--z:0"></i><i style="--z:6"></i><i style="--z:12">⚡</i></div></div>
+</header>
+<main>
+<input id="q" type="search" placeholder="دوّر على منتج، مثلاً: آيفون أو Type-C" aria-label="بحث">
+<div class="cats" id="cats"></div>
+<div id="grid"></div>
+<p style="margin-top:24px">متجر تجريبي: المنتجات والأسعار أمثلة، وما يندز أي طلب.</p>
+</main>
+<dialog id="cart">
+<div class="row"><h2>سلتك</h2><button id="close">إغلاق</button></div>
+<div id="items"></div>
+<p id="ship"></p><div class="batt"><b id="fill"></b></div>
+<div class="row"><strong>المجموع</strong><strong id="total"></strong></div>
+<form id="order"><input id="name" required placeholder="الاسم" aria-label="الاسم"><input id="city" required placeholder="المحافظة والمنطقة" aria-label="العنوان"><button>تأكيد الطلب</button></form>
+<p id="done" aria-live="polite"></p>
+</dialog>
+<script>
+const P=[['🔌','شاحن سريع 33W','شواحن','منفذ Type-C',15000],['🔋','باور بانك 20000','شواحن','منفذين USB وType-C',32000],['🧲','شاحن لاسلكي مغناطيسي','شواحن','آيفون 12 وأحدث',24000],['🎧','سماعة رأس بلوتوث','سماعات','عازلة للضوضاء',45000],['🎵','سماعات أذن لاسلكية','سماعات','آيفون وأندرويد',28000],['🔊','سبيكر محمول','سماعات','مقاوم للرذاذ',22000],['➰','كيبل Type-C متين','كيبلات','طول متر ونص',5000],['⚡','كيبل Lightning','كيبلات','آيفون',8000],['🛡️','كفر شفاف','حماية','ضد الصدمات',7000],['📱','لاصق زجاجي','حماية','يتركب بسهولة',4000],['🚗','حامل سيارة','إكسسوارات','يدور 360 درجة',10000],['🤳','ستاند تصوير','إكسسوارات','ويا ريموت',18000]];
+const $=id=>document.getElementById(id),money=n=>n.toLocaleString('en-US')+' د.ع';
+let cart={},cat='الكل';
+try{cart=JSON.parse(localStorage.getItem('shahna'))||{}}catch(e){}
+function el(t,text,cls){const x=document.createElement(t);x.textContent=text||'';if(cls)x.className=cls;return x}
+function btn(text,fn){const b=el('button',text);b.type='button';b.onclick=fn;return b}
+function add(i,n){cart[i]=(cart[i]||0)+n;if(cart[i]<1)delete cart[i];$('done').textContent='';render()}
+function render(){
+let total=0,count=0;$('items').replaceChildren();
+for(const i in cart){if(!P[i])continue;const n=cart[i];total+=P[i][4]*n;count+=n;
+const r=el('div','','row'),c=el('span');c.append(btn('+',()=>add(i,1)),' '+n+' ',btn('−',()=>add(i,-1)));r.append(el('span',P[i][1]),c);$('items').append(r)}
+if(!count)$('items').append(el('p','السلة فارغة، ضيف منتج من المتجر.'));
+$('count').textContent=count;$('total').textContent=money(total);$('order').hidden=!count;
+$('fill').style.width=Math.min(100,total/500)+'%';
+$('ship').textContent=total>=50000?'مبروك، التوصيل مجاني':'باقي '+money(50000-total)+' للتوصيل المجاني';
+try{localStorage.setItem('shahna',JSON.stringify(cart))}catch(e){}}
+function show(){const q=$('q').value.trim().toLowerCase();$('grid').replaceChildren();
+P.forEach((p,i)=>{if(cat!=='الكل'&&p[2]!==cat||!p.join(' ').toLowerCase().includes(q))return;
+const a=el('article'),f=el('div','','buy'),b=btn('ضيف للسلة',()=>{add(i,1);b.textContent='انضاف ✓';setTimeout(()=>b.textContent='ضيف للسلة',900)});
+f.append(el('span',money(p[4])),b);const pic=el('div',p[5]?'':p[0],'pic');if(p[5]){const im=new Image();im.alt=p[1];im.onerror=()=>pic.textContent=p[0];im.src=p[5];pic.append(im)}
+a.append(pic,el('h3',p[1]),el('p',p[3]),f);
+a.onpointermove=e=>{const r=a.getBoundingClientRect();a.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`};
+a.onpointerleave=()=>a.style.transform='';$('grid').append(a)});
+if(!$('grid').children.length)$('grid').append(el('p','ماكو منتج بهذا الاسم، جرب كلمة ثانية.'))}
+['الكل',...new Set(P.map(p=>p[2]))].forEach(c=>{const b=btn(c,()=>{cat=c;[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x===b));show()});b.setAttribute('aria-pressed',c===cat);$('cats').append(b)});
+$('q').oninput=show;$('open').onclick=()=>$('cart').showModal();$('close').onclick=()=>$('cart').close();
+$('order').onsubmit=e=>{e.preventDefault();const msg='تم يا '+$('name').value+'، هذا طلب تجريبي وما اندز لأي مكان.';cart={};render();$('order').reset();$('done').textContent=msg};
+let a=-28,last=null,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0;
+const turn=()=>$('phone').style.transform=`rotateY(${a}deg) rotateX(8deg)`;
+$('scene').onpointerdown=e=>{last=e.clientX;auto=false;$('scene').setPointerCapture(e.pointerId)};
+$('scene').onpointermove=e=>{if(last===null)return;a+=(e.clientX-last)*.6;a=Math.max(-70,Math.min(70,a));last=e.clientX;turn()};
+$('scene').onpointerup=$('scene').onpointercancel=()=>last=null;
+setInterval(()=>{if(auto&&!document.hidden){t+=.04;a=Math.sin(t)*35;turn()}},40);
+render();show();
+</script>
+</body>
+</html>
